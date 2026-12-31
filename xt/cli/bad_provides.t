@@ -17,6 +17,10 @@ EOF
 
 # https://github.com/miyagawa/Carmel/issues/71
 subtest 'Proc::PID::File::Fcntl' => sub {
+    # its lockdefs.c has `main ()` without a return type, which GCC 14 and
+    # recent clang refuse to compile
+    local $ENV{CFLAGS} = '-Wno-error=implicit-int -Wno-error=implicit-function-declaration';
+
     my $app = cli();
 
     $app->write_cpanfile(<<'EOF');
