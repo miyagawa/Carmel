@@ -102,11 +102,8 @@ sub cmd_inject {
         },
     });
 
-    # FIXME: $builder->install() reads mirror info from cpanfile_path
-    my $path = Path::Tiny->tempfile;
-    $cpanfile->save($path);
-
-    my @artifacts = $self->builder(cpanfile => $cpanfile, cpanfile_path => $path)->install;
+    # inject does not use the mirror in the project cpanfile
+    my @artifacts = $self->builder(cpanfile => $cpanfile, mirror => undef)->install;
 
     my @failed;
  MODULE:
@@ -370,7 +367,7 @@ sub builder {
 
     Carmel::Builder->new(
         repository_base => $self->env->repository_base,
-        cpanfile_path => $self->env->cpanfile->path,
+        project_cpanfile => $self->env->cpanfile,
         collect_artifact => sub { $self->env->repo->import_artifact(@_) },
         @args,
     );
