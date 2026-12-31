@@ -1,7 +1,7 @@
 package Carmel::Builder;
 use strict;
 use warnings;
-use Class::Tiny qw( snapshot cpanfile cpanfile_path repository_base collect_artifact ), {
+use Class::Tiny qw( snapshot cpanfile project_cpanfile repository_base collect_artifact ), {
     mirror => sub { $_[0]->build_mirror },
 };
 
@@ -33,12 +33,8 @@ sub build_tempdir {
 sub build_mirror {
     my $self = shift;
 
-    # FIXME: we could set the mirror option to $self->cpanfile in the caller
-    my $cpanfile = $self->cpanfile_path
-      or die "Can't locate 'cpanfile' to load module list.\n";
-
     # one mirror for now
-    Module::CPANfile->load($cpanfile)->mirrors->[0];
+    $self->project_cpanfile->load->mirrors->[0];
 }
 
 sub install {

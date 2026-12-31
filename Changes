@@ -1,6 +1,8 @@
 Revision history for Carmel
 
 {{$NEXT}}
+    [IMPROVEMENTS]
+        - Load cpanfile once per command, so its load-time warnings print only once
 
 v0.9.2  2022-05-27 00:31:06 PDT
     [IMPROVEMENTS]
